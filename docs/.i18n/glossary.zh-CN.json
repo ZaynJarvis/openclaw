@@ -24,6 +24,10 @@
     "target": "OpenViking 认证"
   },
   {
+    "source": "OpenViking OpenClaw plugin on npm",
+    "target": "npm 上的 OpenViking OpenClaw 插件"
+  },
+  {
     "source": "Context engine",
     "target": "上下文引擎"
   },

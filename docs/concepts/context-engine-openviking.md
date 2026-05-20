@@ -105,6 +105,15 @@ openclaw plugins install clawhub:@openviking/openclaw-plugin
 The `clawhub:` prefix explicitly selects ClawHub as the install source. Keep it
 unless an OpenViking release documents a different OpenClaw install source.
 
+If ClawHub is unavailable in your environment, install the same plugin package
+from npm:
+
+```bash
+openclaw plugins install @openviking/openclaw-plugin
+```
+
+This resolves the published npm package for the OpenViking OpenClaw plugin.
+
 ### 3. Configure the plugin
 
 Run the plugin setup command. For interactive setup:
@@ -348,6 +357,7 @@ Set it back to `legacy` if needed.
 - [OpenViking API Overview](https://docs.openviking.ai/en/api/01-overview)
 - [OpenViking Public Access & Reverse Proxy](https://docs.openviking.ai/en/guides/12-public-access)
 - [OpenViking Authentication](https://docs.openviking.ai/en/guides/04-authentication)
+- [OpenViking OpenClaw plugin on npm](https://www.npmjs.com/package/@openviking/openclaw-plugin)
 - [OpenViking plugin source](https://github.com/volcengine/OpenViking/tree/main/examples/openclaw-plugin)
 - [Context engine](/concepts/context-engine)
 - [Memory overview](/concepts/memory)
