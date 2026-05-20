@@ -50,9 +50,27 @@ compaction, and long-term recall across agents or OpenClaw instances.
 
 ## Install
 
-### 1. Start OpenViking
+### 1. Prepare an OpenViking endpoint
 
-Run an OpenViking server that OpenClaw can reach. For a local server:
+OpenClaw only needs a reachable OpenViking HTTP endpoint and, when the server
+requires authentication, an API key. You do **not** need to install OpenViking
+on the same host as the OpenClaw Gateway.
+
+If you already have a cloud-hosted or team-hosted OpenViking deployment, collect
+its base URL and API key, then verify the health endpoint:
+
+```bash
+curl https://ov.example.com/health
+```
+
+OpenViking's [API Overview](https://docs.openviking.ai/en/api/01-overview)
+documents client-server mode and the `url` / `api_key` connection fields. For
+public or reverse-proxied deployments, see
+[Public Access & Reverse Proxy](https://docs.openviking.ai/en/guides/12-public-access).
+For API key modes and tenant headers, see
+[Authentication](https://docs.openviking.ai/en/guides/04-authentication).
+
+If you need to run a local OpenViking server yourself:
 
 ```bash
 pip install openviking --upgrade --force-reinstall
@@ -63,13 +81,14 @@ openviking-server
 
 The default local HTTP endpoint is `http://127.0.0.1:1933`.
 
-For a server on another machine, bind it to a reachable address:
+For a self-hosted server on another machine, bind it to a reachable address or
+put it behind a reverse proxy:
 
 ```bash
 openviking-server --host 0.0.0.0 --port 1933
 ```
 
-Then verify the server:
+Then verify the endpoint from the OpenClaw host:
 
 ```bash
 curl http://127.0.0.1:1933/health
@@ -83,16 +102,8 @@ Install the OpenViking plugin from ClawHub:
 openclaw plugins install clawhub:@openviking/openclaw-plugin
 ```
 
-Current OpenClaw versions require the `clawhub:` prefix when you want to force
-ClawHub as the source. The bare command below installs the same package name
-through the normal npm package path instead:
-
-```bash
-openclaw plugins install @openviking/openclaw-plugin
-```
-
-Use the explicit `clawhub:` form when you want OpenClaw-native ClawHub package
-metadata and install provenance.
+The `clawhub:` prefix explicitly selects ClawHub as the install source. Keep it
+unless an OpenViking release documents a different OpenClaw install source.
 
 ### 3. Configure the plugin
 
@@ -106,7 +117,7 @@ For non-interactive setup:
 
 ```bash
 openclaw openviking setup \
-  --base-url http://127.0.0.1:1933 \
+  --base-url https://ov.example.com \
   --api-key sk-xxx \
   --json
 ```
@@ -118,7 +129,7 @@ If the server is temporarily unreachable but you still want to save config:
 
 ```bash
 openclaw openviking setup \
-  --base-url http://127.0.0.1:1933 \
+  --base-url https://ov.example.com \
   --api-key sk-xxx \
   --allow-offline \
   --json
@@ -334,6 +345,9 @@ Set it back to `legacy` if needed.
 ## Further reading
 
 - [OpenViking OpenClaw integration guide](https://docs.openviking.ai/en/agent-integrations/03-openclaw)
+- [OpenViking API Overview](https://docs.openviking.ai/en/api/01-overview)
+- [OpenViking Public Access & Reverse Proxy](https://docs.openviking.ai/en/guides/12-public-access)
+- [OpenViking Authentication](https://docs.openviking.ai/en/guides/04-authentication)
 - [OpenViking plugin source](https://github.com/volcengine/OpenViking/tree/main/examples/openclaw-plugin)
 - [Context engine](/concepts/context-engine)
 - [Memory overview](/concepts/memory)

@@ -12,6 +12,18 @@
     "target": "OpenViking 上下文引擎"
   },
   {
+    "source": "OpenViking API Overview",
+    "target": "OpenViking API 概览"
+  },
+  {
+    "source": "OpenViking Public Access & Reverse Proxy",
+    "target": "OpenViking 公网访问与反向代理"
+  },
+  {
+    "source": "OpenViking Authentication",
+    "target": "OpenViking 认证"
+  },
+  {
     "source": "Context engine",
     "target": "上下文引擎"
   },
